@@ -1,0 +1,10 @@
+POST http://localhost:3000/projects
+Content-Type: application/json
+
+{
+ "projectId": "PRJ001",
+ "title": "AI Project",
+ "description": "A project on artificial intelligence.",
+ "studentId": "ST002",
+ "supervisorId": "SUP001"
+}
