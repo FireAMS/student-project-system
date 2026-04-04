@@ -18,37 +18,22 @@ export class ProjectServiceController {
     return this.projectService.getAllProjects();
   }
 
-  @Patch(':id/status')
-  updateProStatus(
-    @Param('id') id: string,
-    @Body('status') status: string,
-  ) {
-    return this.projectService.updateProStatus(id, status);
+  @MessagePattern('update_project_status')
+  updateProStatus(@Payload() data: { id: string; status: string }) {
+    return this.projectService.updateProStatus(data.id, data.status);
   }
 
-  @Get(':id/status')
-  getProStatus(@Param('id') id: string) {
+  @MessagePattern('get_project_status')
+  getProStatus(@Payload() id: string) {
     return this.projectService.getProStatus(id);
   }
 
-  @Delete(':id')
-  deleteProject(@Param('id') id: string) {
+  @MessagePattern('delete_project')
+  deleteProject(@Payload() id: string) {
     return this.projectService.deleteProject(id);
   }
 
-  /*@UseGuards(JwtAuthGuard)
-  @MessagePattern('create_project')
-  createProject(@Payload() data: any) {
-    return this.projectService.createProject(data);
-  }
 
-
-   @UseGuards(JwtAuthGuard)
-   @MessagePattern('get_projects')
-    getAllProjects() {
-    return this.projectService.getAllProjects();
-  }
-*/ 
 }
 
 

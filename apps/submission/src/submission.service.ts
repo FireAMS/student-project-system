@@ -14,17 +14,16 @@ export class SubmissionService {
   ) {}
 
   async uploadFile(file: Express.Multer.File, projectId: string) {
-
+    const count = await this.submissionRepo.count({ where: { projectId } });
     const fileUrl = await this.s3Service.uploadFile(file);
-
     const submission = this.submissionRepo.create({
       projectId,
-      version: 1,
-      fileUrl
+      version: count + 1,
+      fileUrl,
     });
-
-    return this.submissionRepo.save(submission);
+  return this.submissionRepo.save(submission);
   }
+
 
   getSubmission(projectId: string) {
     return this.submissionRepo.find({

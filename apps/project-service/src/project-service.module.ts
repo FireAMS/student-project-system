@@ -7,7 +7,9 @@ import { JwtStrategy } from './auth/jwt.strategy';
 
 @Module({
   imports: [
-    MongooseModule.forRoot('mongodb://root:root@localhost:27017/proj_db?authSource=admin'),
+  MongooseModule.forRoot(
+  process.env.MONGO_URI || 'mongodb://root:root@localhost:27017/proj_db?authSource=admin'
+),
     MongooseModule.forFeature([
       { name: Project.name, schema: ProjectSchema }
     ])

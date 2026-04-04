@@ -1,0 +1,44 @@
+GET http://localhost:3000/projects
+
+
+POST http://localhost:3000/projects
+Content-Type: application/json
+
+{
+  "projectId": "PROJ001",
+  "title": "Cloud Microservice Project",
+  "description": "MCA final year project",
+  "studentId": "1",
+  "supervisorId": "2"
+}
+
+
+
+
+### Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@test.com",
+  "pwd": "password123"
+}
+
+
+##Content-Type: application/json
+
+#{ 
+ #   "email": "test@test.com", 
+  #  "pwd": "123456"
+#}
+
+#POST http://localhost:3000/auth/register
+#Content-Type: application/json
+
+#{
+ # "email": "student@test.com",
+  #"pwd": "password123",
+  #"role": "student"
+#}
+
+

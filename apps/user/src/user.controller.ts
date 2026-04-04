@@ -1,40 +1,36 @@
 import { Controller, Post, Get, Patch, Delete, Param, Body } from '@nestjs/common';
 import { UserServiceService } from './user.service';
+import { MessagePattern, Payload } from '@nestjs/microservices';
 
 @Controller('users')
 export class UserServiceController {
- @Get()
-getHello() {
-  return 'Hello World!';
-}
-
+  
   constructor(private readonly userService: UserServiceService) {}
 
-  @Post()
-  createUser(@Body() body: any) {
-    return this.userService.createUser(body);
+  @MessagePattern('get_all_users')
+  getAllUsers() { 
+    return this.userService.getAllUsers(); 
   }
 
-  @Get()
-  getAllUsers() {
-    return this.userService.getAllUsers();
+  @MessagePattern('get_user')
+  getUser(@Payload() id: number) { 
+    return this.userService.getUser(id); 
   }
 
-  @Get(':id')
-  getUser(@Param('id') id: number) {
-    return this.userService.getUser(id);
+  @MessagePattern('create_user')
+  createUser(@Payload() data: any) { 
+    return this.userService.createUser(data); 
   }
 
-  @Patch(':id')
-  updateUser(
-    @Param('id') id: number,
-    @Body() body: any,
-  ) {
-    return this.userService.updateUser(id, body);
+  @MessagePattern('update_user')
+  updateUser(@Payload() data: { id: number; body: any }) {
+    return this.userService.updateUser(data.id, data.body);
   }
 
-  @Delete(':id')
-  deleteUser(@Param('id') id: number) {
-    return this.userService.deleteUser(id);
+  @MessagePattern('delete_user')
+  deleteUser(@Payload() id: number) { 
+    return this.userService.deleteUser(id); 
   }
+ 
+
 }

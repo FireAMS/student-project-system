@@ -6,9 +6,8 @@ import { SubmissionModule } from './submission.module';
 import { Transport } from '@nestjs/microservices';
 
 async function bootstrap() {
- await NestFactory.createMicroservice(SubmissionModule, {
-  transport: Transport.TCP,
-  options: { port: 3004 },
-  }).then(app => app.listen());
+  const app = await NestFactory.create(SubmissionModule);
+  await app.listen(3004);
 }
 bootstrap();
+// keep as http since it handles file uploads; and S3 directly.

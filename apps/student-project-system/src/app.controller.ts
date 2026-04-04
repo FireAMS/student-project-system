@@ -14,6 +14,11 @@ export class AppController {
     return this.authClient.send('login', data);
   }
 
+  @Post('auth/register')
+  register(@Body() data: any) {
+  return this.authClient.send('register', data);
+}
+
   @Post('projects')
   createProject(@Body() data: any) {
     return this.projectClient.send('create_project', data);
