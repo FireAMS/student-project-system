@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { SubmissionService } from './submission.service';
 import { SubmissionController } from './submission.controller';
 import { Submission } from './submissions/entities/submission.entity';
+import { Feedback } from './feedback/entities/feedback.entity';
 import { S3Service } from './s3.service';
 
 @Module({
@@ -14,14 +15,12 @@ import { S3Service } from './s3.service';
       username: process.env.DB_USER || 'postgres',
       password: process.env.DB_PASS || 'system',
       database: process.env.DB_NAME || 'submission_db',
-      entities: [Submission],
+      entities: [Submission, Feedback],
       synchronize: true,
     }),
-
-    TypeOrmModule.forFeature([Submission]),
+    TypeOrmModule.forFeature([Submission, Feedback]),
   ],
   controllers: [SubmissionController],
-  providers: [SubmissionService,S3Service,],
-
+  providers: [SubmissionService, S3Service],
 })
 export class SubmissionModule {}

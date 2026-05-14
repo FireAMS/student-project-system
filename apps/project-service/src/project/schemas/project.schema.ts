@@ -1,12 +1,12 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
+import { v4 as uuidv4 } from 'uuid';
 
 export type ProjectDocument = Project & Document;
 
 @Schema({ timestamps: true })
 export class Project {
-
-  @Prop({ required: true, unique: true })
+  @Prop({ required: true, unique: true, default: () => `PROJ-${uuidv4().split('-')[0].toUpperCase()}` })
   projectId: string;
 
   @Prop({ required: true })

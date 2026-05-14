@@ -1,44 +1,454 @@
-GET http://localhost:3000/projects
+### ═══════════════════════════════════════
+### SUPERVISORS - Register
+### ═══════════════════════════════════════
 
+### Supervisor 1
+POST http://localhost:3000/auth/register
+Content-Type: application/json
 
+{
+  "email": "prof.kumar@kiit.ac.in",
+  "pwd": "Supervisor@123",
+  "role": "supervisor"
+}
+
+###
+
+### Supervisor 2
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "prof.anita@kiit.ac.in",
+  "pwd": "Supervisor@123",
+  "role": "supervisor"
+}
+
+###
+
+### ═══════════════════════════════════════
+### STUDENTS - Register
+### ═══════════════════════════════════════
+
+### Student 1
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "audrey.fokam@kiit.ac.in",
+  "pwd": "Student@123",
+  "role": "student"
+}
+
+###
+
+### Student 2
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "verma@kiit.ac.in",
+  "pwd": "Student@123",
+  "role": "student"
+}
+
+###
+
+### Student 3
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "priya@kiit.ac.in",
+  "pwd": "Student@123",
+  "role": "student"
+}
+
+###
+
+### Student 4
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "arjun.singh@kiit.ac.in",
+  "pwd": "Student@123",
+  "role": "student"
+}
+
+###
+
+### Student 5
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "patel@kiit.ac.in",
+  "pwd": "Student@123",
+  "role": "student"
+}
+
+###
+
+### Student 6
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "vikram.das@kiit.ac.in",
+  "pwd": "Student@123",
+  "role": "student"
+}
+
+###
+
+### Student 7
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "tom.hardi@kiit.ac.in",
+  "pwd": "Student@123",
+  "role": "student"
+}
+
+###
+
+### Student 8
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "steeve.jobs@kiit.ac.in",
+  "pwd": "Student@123",
+  "role": "student"
+}
+
+###
+
+### Admin
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@kiit.ac.in",
+  "pwd": "Admin@123",
+  "role": "admin"
+}
+
+###
+
+### ═══════════════════════════════════════
+### USER PROFILES
+### ═══════════════════════════════════════
+
+### Profile Supervisor 1 (userId=1)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Prof. Kumar",
+  "rollNum": "FAC-CA-001",
+  "role": "supervisor",
+  "department": "Computer Applications"
+}
+
+###
+
+### Profile Supervisor 2 (userId=2)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Prof. Anita",
+  "rollNum": "FAC-CA-002",
+  "role": "supervisor",
+  "department": "Computer Applications"
+}
+
+###
+
+### Profile Student 1 (userId=3)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Audrey Sephora Fokam ",
+  "rollNum": "2470482",
+  "role": "student",
+  "department": "Computer Applications"
+}
+
+###
+
+### Profile Student 2 (userId=4)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Rahul Verma",
+  "rollNum": "2470485",
+  "role": "student",
+  "department": "Computer Applications"
+}
+
+###
+
+### Profile Student 3 (userId=5)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Priya Nair",
+  "rollNum": "2470486",
+  "role": "student",
+  "department": "Computer Science"
+}
+
+###
+
+### Profile Student 4 (userId=6)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Arjun Singh",
+  "rollNum": "2470487",
+  "role": "student",
+  "department": "Computer Applications"
+}
+
+###
+
+### Profile Student 5 (userId=7)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Neha Patel",
+  "rollNum": "2470488",
+  "role": "student",
+  "department": "Computer Applications"
+}
+
+###
+
+### Profile Student 6 (userId=8)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Vikram Das",
+  "rollNum": "2470489",
+  "role": "student",
+  "department": "Computer Applications"
+}
+
+###
+
+### Profile Student 7 (userId=9)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Tom Hardi",
+  "rollNum": "2470490",
+  "role": "student",
+  "department": "Computer Applications"
+}
+
+###
+
+### Profile Student 8 (userId=10)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Steeve Jobs",
+  "rollNum": "2470491",
+  "role": "student",
+  "department": "Computer Applications"
+}
+
+###
+
+### Vérifie si les users existent
+GET http://localhost:3000/users
+
+### ═══════════════════════════════════════
+### PROJECTS (studentId et supervisorId = userId du profil)
+### ═══════════════════════════════════════
+
+### Project 1 - Audrey (student userId=3, supervisor userId=1)
 POST http://localhost:3000/projects
 Content-Type: application/json
 
 {
-  "projectId": "PROJ001",
-  "title": "Cloud Microservice Project",
-  "description": "MCA final year project",
-  "studentId": "1",
+  "title": "Cloud-Based Microservice Student Project Management",
+  "description": "Design and deployment of a scalable microservice architecture for managing academic projects using NestJS, Docker, and AWS.",
+  "studentId": "3",
+  "supervisorId": "1"
+}
+
+###
+
+### Project 2 - Rahul (student userId=4, supervisor userId=1)
+POST http://localhost:3000/projects
+Content-Type: application/json
+
+{
+  "title": "Real-Time Chat Application using WebSockets",
+  "description": "Development of a real-time messaging platform using Node.js, Socket.io, and React with MongoDB for message persistence.",
+  "studentId": "4",
+  "supervisorId": "1"
+}
+
+###
+
+### Project 3 - Priya (student userId=5, supervisor userId=1)
+POST http://localhost:3000/projects
+Content-Type: application/json
+
+{
+  "title": "Machine Learning-Based Spam Detection System",
+  "description": "Implementation of a spam detection system using Python scikit-learn, with a Flask REST API and React frontend.",
+  "studentId": "5",
+  "supervisorId": "1"
+}
+
+###
+
+### Project 4 - Arjun (student userId=6, supervisor userId=2)
+POST http://localhost:3000/projects
+Content-Type: application/json
+
+{
+  "title": "E-Commerce Platform with Microservices",
+  "description": "A full-stack e-commerce application built with microservice architecture using Spring Boot, Kafka, and React.",
+  "studentId": "6",
   "supervisorId": "2"
 }
 
+###
 
+### Project 5 - Neha (student userId=7, supervisor userId=2)
+POST http://localhost:3000/projects
+Content-Type: application/json
 
+{
+  "title": "Blockchain-Based Certificate Verification System",
+  "description": "A decentralized certificate issuance and verification system using Ethereum smart contracts and Web3.js.",
+  "studentId": "7",
+  "supervisorId": "2"
+}
 
-### Login
+###
+
+### Project 6 - Vikram (student userId=8, supervisor userId=2)
+POST http://localhost:3000/projects
+Content-Type: application/json
+
+{
+  "title": "IoT-Based Smart Campus Monitoring System",
+  "description": "A smart campus solution using IoT sensors, MQTT protocol, AWS IoT Core, and a React dashboard for real-time monitoring.",
+  "studentId": "8",
+  "supervisorId": "2"
+}
+
+###
+
+### Project 7 - Sneha (student userId=9, supervisor userId=1)
+POST http://localhost:3000/projects
+Content-Type: application/json
+
+{
+  "title": "AI-Powered Resume Screening Application",
+  "description": "An intelligent resume screening tool using NLP and machine learning to rank candidates based on job descriptions.",
+  "studentId": "9",
+  "supervisorId": "1"
+}
+
+###
+
+### Project 8 - Amit (student userId=10, supervisor userId=2)
+POST http://localhost:3000/projects
+Content-Type: application/json
+
+{
+  "title": "Serverless Image Processing Pipeline on AWS",
+  "description": "A cloud-native image processing system using AWS Lambda, S3, API Gateway, and DynamoDB for metadata storage.",
+  "studentId": "10",
+  "supervisorId": "2"
+}
+
+###
+
+### ═══════════════════════════════════════
+### UPDATE PROJECT STATUSES (run after creating projects)
+### Copy the _id from each project response above
+### ═══════════════════════════════════════
+
+### Approve Project 1 (replace ID)
+PATCH http://localhost:3000/projects/REPLACE_WITH_PROJECT1_ID/status
+Content-Type: application/json
+
+{
+  "status": "APPROVED"
+}
+
+###
+
+### Approve Project 4 (replace ID)
+PATCH http://localhost:3000/projects/REPLACE_WITH_PROJECT4_ID/status
+Content-Type: application/json
+
+{
+  "status": "APPROVED"
+}
+
+###
+
+### Reject Project 6 (replace ID)
+PATCH http://localhost:3000/projects/69dce96100cfbcfe531b4891/status
+Content-Type: application/json
+
+{
+  "status": "REJECTED"
+}
+
+###
+
+### ═══════════════════════════════════════
+### TEST LOGIN
+### ═══════════════════════════════════════
+
+### Login as Admin
 POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-  "email": "student@test.com",
-  "pwd": "password123"
+  "email": "admin@kiit.ac.in",
+  "pwd": "Admin@123"
 }
 
+###
 
-##Content-Type: application/json
+### Login as Supervisor 1
+POST http://localhost:3000/auth/login
+Content-Type: application/json
 
-#{ 
- #   "email": "test@test.com", 
-  #  "pwd": "123456"
-#}
+{
+  "email": "prof.kumar@kiit.ac.in",
+  "pwd": "Supervisor@123"
+}
 
-#POST http://localhost:3000/auth/register
-#Content-Type: application/json
+###
 
-#{
- # "email": "student@test.com",
-  #"pwd": "password123",
-  #"role": "student"
-#}
+### Login as Student (Audrey)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
 
-
+{
+  "email": "audrey.fokam@kiit.ac.in",
+  "pwd": "Student@123"
+}

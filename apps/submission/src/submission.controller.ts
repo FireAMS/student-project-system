@@ -1,20 +1,15 @@
 import { Controller, Post, Get, Param, UploadedFile, UseInterceptors, Body } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { SubmissionService } from './submission.service';
-import { MessagePattern } from '@nestjs/microservices';
 
 @Controller('submissions')
 export class SubmissionController {
-  getHello(): any {
-    throw new Error('Method not implemented.');
-  }
-
   constructor(private readonly submissionService: SubmissionService) {}
 
   @Post('upload')
   @UseInterceptors(FileInterceptor('file'))
   uploadFile(
-    @UploadedFile() file: Express.Multer.File, 
+    @UploadedFile() file: Express.Multer.File,
     @Body('projectId') projectId: string,
   ) {
     return this.submissionService.uploadFile(file, projectId);
@@ -25,9 +20,18 @@ export class SubmissionController {
     return this.submissionService.getSubmission(projectId);
   }
 
- /* @MessagePattern('get_submission_by_project')
-getSubmissionTCP(projectId: string) {
-  return this.submissionService.getSubmission(projectId);
-}*/
+  @Post('feedback')
+  addFeedback(@Body() body: {
+    submissionId: number;
+    projectId: string;
+    supervisorId: string;
+    comment: string;
+  }) {
+    return this.submissionService.addFeedback(body);
+  }
 
+  @Get('feedback/:projectId')
+  getFeedbacks(@Param('projectId') projectId: string) {
+    return this.submissionService.getFeedbacks(projectId);
+  }
 }

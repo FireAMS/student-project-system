@@ -93,6 +93,8 @@ services:
     environment:
       MONGO_URI: mongodb://root:root@mongo:27017/proj_db?authSource=admin
       JWT_SECRET: ${JWT_SECRET}
+      USER_SERVICE_HOST: user-service  
+      USER_SERVICE_PORT: 3002   
     depends_on:
       mongo:
         condition: service_healthy
